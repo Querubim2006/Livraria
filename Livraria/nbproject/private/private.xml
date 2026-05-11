@@ -3,10 +3,9 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/LENOVO/OneDrive/Documentos/NetBeansProjects/Livraria/src/java/br/com/aplcurso/controller/livro/LivroNovo.java</file>
             <file>file:/C:/Users/LENOVO/OneDrive/Documentos/NetBeansProjects/Livraria/web/novoLivro/livro/livro.jsp</file>
             <file>file:/C:/Users/LENOVO/OneDrive/Documentos/NetBeansProjects/Livraria/web/novoLivro/livro/livroCadastrar.jsp</file>
-            <file>file:/C:/Users/LENOVO/OneDrive/Documentos/NetBeansProjects/Livraria/src/java/br/com/aplcurso/controller/livro/LivroCarregar.java</file>
+            <file>file:/C:/Users/LENOVO/OneDrive/Documentos/NetBeansProjects/Livraria/web/novoLivro/livro/livroAlterar.jsp</file>
         </group>
     </open-files>
 </project-private>

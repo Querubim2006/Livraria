@@ -4,7 +4,7 @@
 <jsp:include page="/header.jsp"/>
 <jsp:include page="/menu.jsp"/>
 
-<div class="container-fluid">
+<div class="card shadow mb-4 glass-card">
 
     <h1 class="h3 mb-2 text-gray-800">Alterar Livro</h1>
     <p class="mb-4">Formulário de Alteração</p>

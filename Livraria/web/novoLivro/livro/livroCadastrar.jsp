@@ -1,74 +1,139 @@
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
-<%@page contentType="text/html" pageEncoding="iso-8859-1"%>
+<%@page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+
 <jsp:include page="/header.jsp"/>
 <jsp:include page="/menu.jsp"/>
 
-<div class="container-fluid">
+<div class="card shadow mb-4 glass-card">
 
     <h1 class="h3 mb-2 text-gray-800">Livro</h1>
-    <p class="mb-4">Formul·rio de Cadastro</p>
+    <p class="mb-4">Formul√°rio de Cadastro</p>
 
-    <a class="btn btn-secondary mb-4" href="${pageContext.request.contextPath}/LivroListar">
+    <a class="btn btn-secondary mb-4"
+       href="${pageContext.request.contextPath}/LivroListar">
+
         <i class="fas fa-undo-alt"></i>
         <strong>Voltar</strong>
     </a>
+
     <div class="row">
-        <!-- Campos de cadastramento -->        
+
         <div class="col-lg-9">
-            <div class="card shadow mb-4">
+
+            <div class="card shadow mb-4 glass-card">
+
                 <div class="card-body">
+
                     <div class="form-group">
                         <label>Id</label>
-                        <input class="form-control" type="text" name="id_livro" id="id_livro" 
-                               value="${livro.id_livro}" readonly="readonly"/>
+
+                        <input class="form-control"
+                               type="text"
+                               name="id_livro"
+                               id="id_livro"
+                               value="${livro.id_livro}"
+                               readonly="readonly"/>
                     </div>
+
                     <div class="form-group">
                         <label>Livro</label>
-                        <input class="form-control" type="text" name="nomeLivro" id="nomeLivro" 
-                               value="${livro.nomeLivro}" size="100" maxlength="100"/>
+
+                        <input class="form-control"
+                               type="text"
+                               name="nomeLivro"
+                               id="nomeLivro"
+                               value="${livro.nomeLivro}"
+                               size="100"
+                               maxlength="100"/>
                     </div>
+
                     <div class="form-group">
                         <label>Autor</label>
-                        <input class="form-control" type="text" name="autor" id="autor" 
-                               value="${livro.autor}" size="100" maxlength="100" 
+
+                        <input class="form-control"
+                               type="text"
+                               name="autor"
+                               id="autor"
+                               value="${livro.autor}"
+                               size="100"
+                               maxlength="100"
                                required="true"/>
                     </div>
+
                     <div class="form-group">
                         <label>ISBN</label>
-                        <input class="form-control" type="text" name="isbn" id="isbn" 
-                               value="${livro.isbn}" size="11" maxlength="13"/>
+
+                        <input class="form-control"
+                               type="text"
+                               name="isbn"
+                               id="isbn"
+                               value="${livro.isbn}"
+                               size="11"
+                               maxlength="13"/>
                     </div>
+
                     <div class="form-group">
+
                         <div class="form-line row">
+
                             <div class="col-sm">
-                                <label>Data de PublicaÁ„o</label>
-                                <input class="form-control" type="date" name="dataPublicacao" id="dataPublicacao" 
-                                       value="${livro.dataPublicacao}"/> 
-                                <!--Continuar daqui-->
+
+                                <label>Data de Publica√ß√£o</label>
+
+                                <input class="form-control"
+                                       type="date"
+                                       name="dataPublicacao"
+                                       id="dataPublicacao"
+                                       value="${livro.dataPublicacao}"/>
+
                             </div>
+
                             <div class="col-sm">
-                                <label>Valor do Sal·rio</label>
-                                <input class="form-control" type="text" style="text-align:right;" 
-                                           name="valorLivro" id="valorLivro" 
-                                           value="<fmt:formatNumber value='${livro.valorLivro}' type='currency'/>" />
+
+                                <label>Valor do Livro</label>
+
+                                <input class="form-control"
+                                       type="text"
+                                       style="text-align:right;"
+                                       name="valorLivro"
+                                       id="valorLivro"
+                                       value="<fmt:formatNumber value='${livro.valorLivro}' type='currency'/>" />
+
                             </div>
+
                         </div>
+
                     </div>
-                    <!-- Bot„o de ConfirmaÁ„o --> 
+
                     <div class="form-group">
-                        <button class="btn btn-success" type="submit" id="submit" onclick="validarCampos()">
-                            Salvar Documento</button>
-                    </div> 
+
+                        <button class="btn btn-success"
+                                type="submit"
+                                id="submit"
+                                onclick="validarCampos()">
+
+                            Salvar Documento
+                        </button>
+
+                    </div>
+
                 </div>
+
             </div>
+
         </div>
+
     </div>
+
 </div>
-                            
+
 <script>
+
     $(document).ready(function () {
+
         console.log("entrei na ready do documento");
+
         $("#valorLivro").maskMoney({
             prefix: 'R$',
             suffix: '',
@@ -83,14 +148,18 @@
             affixesStay: true,
             bringCareAtEndOnFocus: true
         });
-        
+
         console.log('Ativo evento focus campo isbn');
-                $('#isbn').blur(function () {
+
+        $('#isbn').blur(function () {
+
             var cpfLimpo = $('#isbn').unmask().val();
+
             console.log("ISBN Limpo:");
             console.log(cpfLimpo);
 
             if (!validarCpfCnpj(cpfLimpo)) {
+
                 Swal.fire({
                     position: 'center',
                     icon: 'error',
@@ -98,49 +167,74 @@
                     showConfirmButton: true,
                     timer: 10000
                 });
+
             } else {
+
                 console.log("validou digito verificador isbn");
+
                 trocaMascara($('#isbn').val());
+
                 console.log("verificando isbn no backend");
-                // Se passou pela validaÁ„o local, faz a verificaÁ„o no backend
+
                 if ($('#id_livro').val() == 0){
+
                     $.ajax({
+
                         type: 'get',
-                        url: 'LivroIsbnValidador', // sua servlet ou endpoint no backend
-                        data: { isbn: isbnLimpo },
+
+                        url: 'LivroIsbnValidador',
+
+                        data: {
+                            isbn: isbnLimpo
+                        },
+
                         success: function (response) {
-                            console.log("resposta validacao backend:")
+
+                            console.log("resposta validacao backend:");
                             console.log(response);
+
                             if (response == '1') {
+
                                 Swal.fire({
                                     position: 'center',
                                     icon: 'warning',
-                                    title: 'ISBN j· cadastrado!',
+                                    title: 'ISBN j√° cadastrado!',
                                     text: 'Por favor, verifique o ISBN informado.',
                                     showConfirmButton: true,
                                     timer: 4000
                                 }).then(function () {
+
                                     $('#nomeLivro').focus();
+
                                 });
+
                             }
+
                         },
+
                         error: function () {
+
                             console.log("Erro ao verificar ISBN no servidor.");
+
                         }
+
                     });
+
                 }
+
             }
+
         });
-        
+
         $('#nomeLivro').focus();
+
     });
 
-    
     function trocaMascara(isbnIsbn) {
+
         console.log("entrei no troca mascara");
         console.log(isbnIsbn);
-        
-        // Se o par‚metro for undefined (ou n„o passado), pega do campo
+
         if (typeof isbnIsbn === 'undefined') {
             isbnIsbn = "";
         }
@@ -148,20 +242,33 @@
         isbnIsbn = isbnIsbn.trim();
 
         if (isbnIsbn !== "") {
+
             var masks = ['999.999.999-99', '99.999.999/9999-99'];
-            var isbn = isbnIsbn.replace(/\D/g, ''); // remove tudo que n„o for n˙mero
+
+            var isbn = isbnIsbn.replace(/\D/g, '');
+
             var mask = (isbn.length > 11) ? masks[1] : masks[0];
+
             console.log("trocou: " + mask);
+
             $('#isbn').unmask().mask(mask);
+
         } else {
+
             console.log("limpou mascara");
+
             $('#isbn').unmask();
+
         }
+
     }
 
     function validarCampos() {
-        console.log("entrei na validaÁ„o de campos");
+
+        console.log("entrei na valida√ß√£o de campos");
+
         if (document.getElementById("nomeLivro").value === '') {
+
             Swal.fire({
                 position: 'center',
                 icon: 'error',
@@ -169,8 +276,11 @@
                 showConfirmButton: false,
                 timer: 1000
             });
+
             $("#nomeLivro").focus();
+
         } else if (document.getElementById("isbn").value === '') {
+
             Swal.fire({
                 position: 'center',
                 icon: 'error',
@@ -178,8 +288,11 @@
                 showConfirmButton: false,
                 timer: 1000
             });
+
             $("#isbn").focus();
+
         } else if (document.getElementById("autor").value === '') {
+
             Swal.fire({
                 position: 'center',
                 icon: 'error',
@@ -187,17 +300,23 @@
                 showConfirmButton: false,
                 timer: 1000
             });
+
             $("#autor").focus();
+
         } else if (document.getElementById("dataPublicacao").value === '') {
+
             Swal.fire({
                 position: 'center',
                 icon: 'error',
-                title: 'Verifique a Data de PublicaÁ„o!',
+                title: 'Verifique a Data de Publica√ß√£o!',
                 showConfirmButton: false,
                 timer: 1000
             });
+
             $("#dataPublicacao").focus();
+
         } else if (document.getElementById("valorLivro").value === '') {
+
             Swal.fire({
                 position: 'center',
                 icon: 'error',
@@ -205,29 +324,45 @@
                 showConfirmButton: false,
                 timer: 1000
             });
+
             $("#valorLivro").focus();
+
         } else {
+
             gravarDados();
+
         }
+
     }
-    
+
     function gravarDados() {
+
         console.log("Gravando dados ....");
+
         $.ajax({
+
             type: 'post',
+
             url: 'LivroCadastrar',
+
             data: {
+
                 id_livro: $('#id_livro').val(),
                 nomeLivro: $('#nomeLivro').val().toUpperCase(),
                 isbn: $('#isbn').unmask().val(),
                 dataPublicacao: $('#dataPublicacao').val(),
                 valorLivro: $('#valorLivro').val(),
                 autor: $('#autor').val()
+
             },
+
             success: function (data) {
+
                 console.log("resposta servlet->");
                 console.log(data);
+
                 if (data == 1) {
+
                     Swal.fire({
                         position: 'center',
                         icon: 'success',
@@ -236,75 +371,72 @@
                         showConfirmButton: true,
                         timer: 3000
                     }).then(function () {
+
                         window.location.href = 'LivroNovo';
+
                     });
+
                 } else if (data == 3) {
+
                     Swal.fire({
                         position: 'center',
                         icon: 'error',
-                        title: 'ISBN invalido!',
+                        title: 'ISBN inv√°lido!',
                         showConfirmButton: true,
                         timer: 5000
-                    }).then(function () {
-                        setTimeout(function () {
-                            $('#nome').focus();
-                        }, 50); 
                     });
+
                 } else if (data == 4) {
+
                     Swal.fire({
                         position: 'center',
                         icon: 'error',
-                        title: 'ISBN j· cadastrado!',
+                        title: 'ISBN j√° cadastrado!',
                         showConfirmButton: true,
                         timer: 5000
-                    }).then(function () {
-                        setTimeout(function () {
-                            $('#nomeLivro').focus();
-                        }, 50); 
                     });
+
                 } else if (data == 5) {
+
                     Swal.fire({
                         position: 'center',
                         icon: 'error',
-                        title: 'Dados em branco ou n„o informados, verifique!',
+                        title: 'Dados em branco ou n√£o informados, verifique!',
                         showConfirmButton: true,
                         timer: 5000
-                    }).then(function () {
-                        setTimeout(function () {
-                            $('#nomeLivro').focus();
-                        }, 50); 
                     });
+
                 } else {
+
                     Swal.fire({
                         position: 'center',
                         icon: 'error',
-                        title: 'N„o foi possÌvel gravar o livro!',
+                        title: 'N√£o foi poss√≠vel gravar o livro!',
                         showConfirmButton: true,
                         timer: 5000
-                    }).then(function () {
-                        setTimeout(function () {
-                            $('#nomeLivro').focus();
-                        }, 50); // um pequeno atraso resolve o problema
                     });
+
                 }
+
             },
+
             error: function () {
+
                 Swal.fire({
                     position: 'center',
                     icon: 'error',
-                    title: 'Erro de comunicaÁ„o',
-                    text: 'Falha na comunicaÁ„o com o servidor.',
+                    title: 'Erro de comunica√ß√£o',
+                    text: 'Falha na comunica√ß√£o com o servidor.',
                     showConfirmButton: true,
                     timer: 5000
-                }).then(function () {
-                    setTimeout(function () {
-                        $('#nomeLivro').focus();
-                    }, 50);
                 });
+
             }
+
         });
+
     }
 
+</script>
 
-</script>   
 <jsp:include page="/footer.jsp"/>
